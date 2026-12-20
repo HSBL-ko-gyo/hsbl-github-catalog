@@ -547,6 +547,27 @@
       "readmeSha": "0d849c3177b8f783ea93fe75736e15fe154b4435"
     },
     {
+      "name": "tegaki-memo",
+      "description": "広告なしの手書きメモ。描画・画像への書き込みをブラウザだけで。",
+      "url": "https://github.com/HSBL-ko-gyo/tegaki-memo",
+      "homepageUrl": null,
+      "isArchived": false,
+      "isPrivate": false,
+      "isFork": false,
+      "forkSourceUrl": null,
+      "isEmpty": false,
+      "createdAt": "2026-12-20T19:36:41Z",
+      "updatedAt": "2026-12-20T19:39:16Z",
+      "pushedAt": "2026-12-20T19:39:12Z",
+      "primaryLanguage": "JavaScript",
+      "topics": [],
+      "defaultBranch": "main",
+      "latestRelease": null,
+      "license": "MIT",
+      "readmePath": null,
+      "readmeSha": null
+    },
+    {
       "name": "Text-splitter-for-GPT",
       "description": "一度に貼れない長文をいくつかに分け、上から順にコピー＆ペーストするための小さなツールです。",
       "url": "https://github.com/HSBL-ko-gyo/Text-splitter-for-GPT",
