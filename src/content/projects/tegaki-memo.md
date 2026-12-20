@@ -14,6 +14,7 @@ createdYear: 2026
 links:
   github: https://github.com/HSBL-ko-gyo/tegaki-memo
   app: https://hsbl-ko-gyo.github.io/tegaki-memo/
+thumbnail: /images/projects/tegaki-memo.png
 seoTitle: 広告なしの手書きメモで写真やスクショに書き込む | ハシビロ工業 GitHub
 seoDescription: スマホのブラウザで開いてすぐ描ける、広告なしの手書きメモ。ログイン不要で、写真やスクリーンショットに丸や矢印を描いてPNGで保存できます。画像は端末内で処理します。
 searchIntents: [スマホ 手書きメモ 広告なし, 写真に手書きで書き込む, スクショに丸を付ける]
@@ -32,7 +33,13 @@ sourceEvidence:
 
 「右上のボタンの下にあるやつ」と文章で説明するより、スクショに丸を付けて送った方が早い時があります。画面上部の「画像を取り込む」でスクショを開き、ペンの色と太さを選んで丸を描きます。写真に寸法を書き込むのも同じです。
 
-白紙にさっと図を描くなら、開いてそのまま指で描けます。ペンやマウスも使えます。
+## 待ち合わせの地図を描く
+
+白紙から描く時は、スマホで開いてそのまま指で描けます。ペンやマウスも使えます。駅から喫茶店までの道順を赤い矢印で描いて、待ち合わせの時間も入れてみました。
+
+<a href="/images/projects/tegaki-memo-mobile.png" style="display: block; max-width: 340px; margin: 1.5rem auto;">
+  <img src="/images/projects/tegaki-memo-mobile.png" alt="駅から喫茶店までの地図と「15:00」を描いたスマホ画面。上に描画ツール、下にペンの太さを調整するスライダーがあります。" width="780" height="1640" loading="lazy" style="display: block; width: 100%; height: auto; border: 2px solid var(--ink); box-shadow: var(--shadow);">
+</a>
 
 ## ページを閉じる前に
 
