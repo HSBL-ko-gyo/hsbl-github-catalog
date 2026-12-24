@@ -1,46 +1,12 @@
 # Google Sites側の組み込み方
 
-## ナビゲーション
-
-Google Sitesの上部メニューに、外部リンクとして次を追加します。
-
-```text
-GitHub
-→ https://github.hsbl-ko-gyo.com/
-```
-
 ## トップページ
 
-iframeだけにせず、Google Sitesの通常テキストと通常リンクで次を置きます。
+[ハシビロ工業の公式ホーム](https://sites.google.com/view/hsbl-industrial-hp/home)の「アプリ(無料)」欄には、[ソフトウェア・サービス一覧](https://github.hsbl-ko-gyo.com/)へのボタンを置きます。アプリ、Webサービス、ブラウザツールの紹介と配布先は一覧側で管理します。
 
-見出し:
+## ナビゲーション
 
-```text
-GitHub
-```
-
-説明文:
-
-```text
-ブラウザツール、電子回路設計支援ソフト、実験的なアプリなど、GitHubで公開している制作物をまとめています。
-```
-
-ボタン:
-
-```text
-GitHub作品一覧を見る
-```
-
-代表カードは4〜6件だけ置きます。完全一覧はカタログへ任せます。
-
-推奨代表作:
-
-- MD Table Shot
-- EasyEDA to KiCad GUI
-- Google Drive PDF Ctrl+Wheel Zoom
-- UNO Q Codex Matrix
-- 炎添 enso
-- ステレオマイク・テスター
+既存の「2025:バクスイ」は[ProtoPediaの作品紹介](https://protopedia.net/prototype/7810)へのリンクです。トップの一覧ボタンとは別に維持します。
 
 ## 埋め込み
 
@@ -49,7 +15,7 @@ GitHub作品一覧を見る
 - 埋め込みの上に通常リンクを置く
 - 主要説明をGoogle Sites側にも短く書く
 - 検索用の本文はカタログの静的HTMLに持たせる
-- スマートフォンでiframeが窮屈なら埋め込みをやめ、代表カードとリンクだけにする
+- スマートフォンでiframeが窮屈なら埋め込みをやめ、一覧へのリンクだけにする
 
 ## ドメイン
 

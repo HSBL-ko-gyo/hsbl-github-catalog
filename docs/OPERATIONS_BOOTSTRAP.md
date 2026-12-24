@@ -105,7 +105,7 @@ mainをCloudflare PagesへGit連携します。API tokenをUNO Qへ置かず、m
 
 ## 8. Google Sites
 
-Google Sitesのメニューへ `GitHub` の外部リンクを追加し、トップには代表作とカタログへの通常リンクを置きます。完全一覧をGoogle Sitesへ手作業で複製しません。
+トップの「アプリ(無料)」欄から[ソフトウェア・サービス一覧](https://github.hsbl-ko-gyo.com/)を開けることを確認します。既存ナビの扱いは[Google Sites側の組み込み方](GSITE_INTEGRATION.md)を参照してください。
 
 ## 9. 停止
 
