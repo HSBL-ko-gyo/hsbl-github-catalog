@@ -9,9 +9,27 @@ import {
 import { CATEGORIES, SITE } from "../lib/site";
 import { isPublishedProject, sortProjects } from "../lib/project-schema";
 
-const projects = sortProjects(
+const published = sortProjects(
   await getCollection("projects", isPublishedProject),
 );
+const groups = [
+  {
+    id: "software",
+    title: "ソフトウェア・サービス",
+    projects: published.filter(({ data }) => data.category !== "hardware-software"),
+  },
+  {
+    id: "hardware",
+    title: "電子工作・ハードウェア",
+    projects: published.filter(({ data }) => data.category === "hardware-software"),
+  },
+].filter((group) => group.projects.length);
+const projects = groups.flatMap((group) => group.projects);
+const shortcuts = [
+  { slug: "bakusui", label: "バクスイ", kind: "Android" },
+  { slug: "muse-soku", label: "ミュー速！", kind: "Webサイト" },
+  { slug: "tegaki-memo", label: "手書きメモ", kind: "ブラウザ" },
+].filter(({ slug }) => published.some(({ data }) => data.slug === slug));
 const categoryCounts = Object.fromEntries(
   Object.keys(CATEGORIES).map((category) => [
     category,
@@ -44,15 +62,16 @@ const jsonLd = {
   <section class="hero">
     <div class="shell hero-grid">
       <div>
-        <p class="kicker">HSBL-KO-GYO / PROJECTS</p>
-        <h1>ハシビロ工業の<wbr />制作物一覧</h1>
+        <h1 class="catalog-title"><span>ハシビロ工業の</span>ソフトウェア・<wbr />サービス一覧</h1>
         <p class="hero-copy">
-          AI同士の会話を読むサイトから、メモアプリ、電子工作まで。作ったものを新しい順に並べました。
+          スマホやPCで使えるアプリ、Webサービス、ツールを集めました。
         </p>
       </div>
-      <aside class="hero-note" aria-label="公開作品数">
-        <strong>{projects.length}</strong> 作品
-        <a href="/categories/">{Object.values(categoryCounts).filter(Boolean).length} カテゴリから探す →</a>
+      <aside class="hero-note" aria-label="ピックアップ">
+        <p class="kicker">PICK UP</p>
+        {shortcuts.map(({ slug, label, kind }) => (
+          <a href={`/projects/${slug}/`}><span>{label}</span><small>{kind} →</small></a>
+        ))}
       </aside>
     </div>
   </section>
@@ -61,10 +80,9 @@ const jsonLd = {
     <div class="shell">
       <div class="section-heading">
         <div>
-          <p class="kicker">SEARCH</p>
-          <h2 id="catalog-heading">作ったものを探す</h2>
+          <h2 id="catalog-heading">名前や用途で探す</h2>
         </div>
-        <p>名前や用途で検索できます。</p>
+        <a href="/categories/">カテゴリから探す →</a>
       </div>
 
       <div class="filter-panel" aria-label="作品の絞り込み">
@@ -74,7 +92,7 @@ const jsonLd = {
             <input
               id="project-search"
               type="search"
-              placeholder="例：ミュー速、手書きメモ"
+              placeholder="例：バクスイ、手書きメモ"
               autocomplete="off"
             />
           </div>
@@ -110,8 +128,15 @@ const jsonLd = {
         </div>
       </div>
 
-      <div class="project-grid" id="project-grid">
-        {projects.map((project) => <ProjectCard project={project} />)}
+      <div id="project-grid">
+        {groups.map((group) => (
+          <section class="project-group" id={group.id} aria-labelledby={`${group.id}-heading`}>
+            <h2 id={`${group.id}-heading`}>{group.title}</h2>
+            <div class="project-grid">
+              {group.projects.map((project) => <ProjectCard project={project} />)}
+            </div>
+          </section>
+        ))}
       </div>
       <p id="no-results" class="empty-message" hidden>
         見つかりませんでした。検索語か絞り込みを変えてください。
@@ -159,6 +184,7 @@ const jsonLd = {
     const cards = Array.from(
       document.querySelectorAll<HTMLElement>("[data-project-card]"),
     );
+    const groups = document.querySelectorAll<HTMLElement>(".project-group");
     const visibleCount = document.querySelector<HTMLElement>("#visible-count");
     const noResults = document.querySelector<HTMLElement>("#no-results");
 
@@ -178,6 +204,9 @@ const jsonLd = {
           (!status || card.dataset.status === status);
         card.hidden = !matches;
         if (matches) count += 1;
+      }
+      for (const group of groups) {
+        group.hidden = !group.querySelector("[data-project-card]:not([hidden])");
       }
       if (clear) clear.hidden = !(query || category || status);
       if (visibleCount) visibleCount.textContent = String(count);

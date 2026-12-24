@@ -44,9 +44,16 @@ async function main(): Promise<void> {
   const index = await readFile(resolve(DIST, "index.html"), "utf8");
   const sitemap = await readFile(resolve(DIST, "sitemap.xml"), "utf8");
   const collectedTimeMarkup = `<time datetime="${GITHUB_COLLECTED_AT}">${GITHUB_COLLECTED_AT_DISPLAY}</time>`;
-  let previousProjectPosition = -1;
+  const expectedOrder = [
+    ...published.filter(({ data }) => data.category !== "hardware-software"),
+    ...published.filter(({ data }) => data.category === "hardware-software"),
+  ].map(({ data }) => data.slug);
+  const cardOrder = [...index.matchAll(/<article [^>]*data-slug="([^"]+)"/g)].map((match) => match[1]);
+  if (cardOrder.join(",") !== expectedOrder.join(",")) {
+    throw new Error("Expected one card per project, newest-first within software then hardware");
+  }
 
-  if (!index.includes("<title>ハシビロ工業の制作物一覧</title>")) {
+  if (!index.includes("<title>ハシビロ工業のソフトウェア・サービス一覧</title>")) {
     throw new Error("Unexpected catalog title");
   }
 
@@ -86,12 +93,20 @@ async function main(): Promise<void> {
       throw new Error(
         `Homepage does not link to public project: ${project.data.slug}`,
       );
-    const projectPosition = index.indexOf(`href="${pathname}"`);
-    if (projectPosition <= previousProjectPosition)
-      throw new Error(
-        `Homepage project order is not newest-first: ${project.data.slug}`,
-      );
-    previousProjectPosition = projectPosition;
+    if (project.data.cover) {
+      const { src, alt } = project.data.cover;
+      if (!index.includes(`src="${src}"`) || !html.includes(`src="${src}"`) ||
+          !html.includes(`alt="${alt}"`) || !(await exists(resolve(DIST, src.slice(1))))) {
+        throw new Error(`Missing catalog artwork: ${project.data.slug}`);
+      }
+    }
+    if (project.data.category === "app") {
+      for (const url of [project.data.links.release, project.data.links.protopedia]) {
+        if (url && (!index.includes(`href="${url}"`) || !html.includes(`href="${url}"`))) {
+          throw new Error(`Missing app destination: ${project.data.slug}`);
+        }
+      }
+    }
     if (!sitemap.includes(`${ORIGIN}${pathname}`))
       throw new Error(
         `Sitemap is missing public project: ${project.data.slug}`,

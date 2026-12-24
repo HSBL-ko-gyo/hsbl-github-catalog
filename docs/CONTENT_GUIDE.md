@@ -52,6 +52,8 @@ GitHub外の作品は `sourceType: external`、`publishedAt`、`links.app`、`li
 
 記事を読めるサイトには `category: website` を指定します。`links.app` は公開サイトのURL、`links.article` は運営元などを確認できる公開記事やサイト内の紹介欄です。Webアプリと同じく、実画面の880×495 PNGを `thumbnail` に指定します。ソースコードの公開は不要です。
 
+既存の作品紹介画像をカタログだけで再利用する場合は、`cover.src` に公開画像のローカルパス、`cover.alt` に代替テキストを指定します。ProtoPediaに同期するWebのスクリーンショットは従来どおり `thumbnail` を使います。
+
 ## 本文の書き方
 
 固定の6節は使いません。各作品の内容に合わせ、2〜4個程度のH2を選びます。すべての作品を同じ見出し順にせず、`これ何`、`作った理由`、`使い方`、`中身`、`注意`、`まだできないこと`などから、その作品に必要なものだけを使います。
@@ -71,4 +73,4 @@ GitHub外の作品は `sourceType: external`、`publishedAt`、`links.app`、`li
 
 ## 更新
 
-GitHub作品は収集後、`repoCreatedAt`、`repoUpdatedAt`、`repoPushedAt`、`primaryLanguage`、`topics`、Release / Homepageの事実を同期します。外部作品は一次情報で確認した `publishedAt` を使います。明示許可forkで、独自作品としての最初の公開Releaseが確認できる場合は、その日時を `publishedAt`、GitHub上のfork作成日時を `repoCreatedAt` として分けます。作品一覧は作品公開日時を優先した降順です。既に本人文体で書かれた文章を無難な説明文へ戻しません。既存本文を大きく直すのは、事実誤認、リンク切れ、重大な用途不明がある場合だけです。新規作品も既存作品の文体へ合わせます。
+GitHub作品は収集後、`repoCreatedAt`、`repoUpdatedAt`、`repoPushedAt`、`primaryLanguage`、`topics`、Release / Homepageの事実を同期します。外部作品は一次情報で確認した `publishedAt` を使います。明示許可forkで、独自作品としての最初の公開Releaseが確認できる場合は、その日時を `publishedAt`、GitHub上のfork作成日時を `repoCreatedAt` として分けます。一覧ではソフトウェア・サービスを先に、電子工作・ハードウェアを別の欄に表示します。各欄の中では作品公開日時を優先した降順です。既に本人文体で書かれた文章を無難な説明文へ戻しません。既存本文を大きく直すのは、事実誤認、リンク切れ、重大な用途不明がある場合だけです。新規作品も既存作品の文体へ合わせます。

@@ -27,7 +27,9 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const { data } = project;
 const isExternal = data.sourceType === "external";
+const image = data.cover?.src ?? data.thumbnail;
 const isWebsite = data.category === "website";
+const appRelease = data.category === "app" ? data.links.release : undefined;
 const publishedAt = projectPublishedAt(data);
 const pathname = `/projects/${data.slug}/`;
 const applicationCategories = new Set([
@@ -74,13 +76,13 @@ const publishedDate = formatTokyoDate(publishedAt);
   title={data.seoTitle}
   description={data.seoDescription}
   pathname={pathname}
-  image={data.thumbnail}
+  image={image}
   jsonLd={jsonLd}
 >
   <header class="page-header">
     <div class="shell">
       <p class="breadcrumbs">
-        <a href="/">制作物一覧</a> / <a href={`/categories/${data.category}/`}
+        <a href="/">一覧</a> / <a href={`/categories/${data.category}/`}
           >{CATEGORIES[data.category].label}</a>
       </p>
       <p class="kicker project-name">
@@ -88,17 +90,23 @@ const publishedDate = formatTokyoDate(publishedAt);
       </p>
       <h1>{data.description}</h1>
       <p class="hero-copy">{data.summary}</p>
+      {appRelease && (
+        <div class="card-actions">
+          <a class="button button-primary project-open" href={appRelease}>配布を見る</a>
+          {data.links.protopedia && <a class="text-link" href={data.links.protopedia}>ProtoPediaで作品を見る</a>}
+        </div>
+      )}
       {data.links.app && (
         <a class="button button-primary project-open" href={data.links.app}>
           {isWebsite ? "サイトを開く" : "ブラウザで使う"}
         </a>
       )}
       {
-        data.thumbnail && (
+        image && (
           <figure class="project-thumbnail">
             <img
-              src={data.thumbnail}
-              alt={`${data.title}の画面`}
+              src={image}
+              alt={data.cover?.alt ?? `${data.title}の画面`}
               width="880"
               height="495"
             />
@@ -163,7 +171,7 @@ const publishedDate = formatTokyoDate(publishedAt);
       </dl>
       <div class="link-stack">
         {
-          data.links.release && (
+          !appRelease && data.links.release && (
             <a class="button" href={data.links.release}>
               配布を見る
             </a>
@@ -189,7 +197,7 @@ const publishedDate = formatTokyoDate(publishedAt);
           )
         }
         {
-          data.links.protopedia && (
+          !appRelease && data.links.protopedia && (
             <a class="button" href={data.links.protopedia}>ProtoPedia</a>
           )
         }

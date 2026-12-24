@@ -58,11 +58,12 @@ const socialImage = canonicalUrl(image);
         <a class="brand" href="/" aria-label={`${SITE.name} トップ`}>
           <span class="brand-mark" aria-hidden="true">工</span>
           <span
-            ><strong>ハシビロ工業</strong><small>PROJECT CATALOG</small></span
+            ><strong>ハシビロ工業</strong><small>SOFTWARE &amp; SERVICES</small></span
           >
         </a>
         <nav aria-label="メインナビゲーション">
-          <a href="/">制作物一覧</a>
+          <a href="/">一覧</a>
+          <a href="/categories/hardware-software/">電子工作</a>
           <a href="/categories/">カテゴリ</a>
           <a href="/about/">このサイト</a>
         </nav>
@@ -73,7 +74,7 @@ const socialImage = canonicalUrl(image);
       <div class="shell footer-inner">
         <p>
           <strong>{SITE.name}</strong><br
-          />Webサイト、アプリ、電子工作。気になるものからどうぞ。
+          />アプリの配布先やWebサービスを探せます。
         </p>
         <p class="footer-links">
           <a href={SITE.githubProfile}>GitHubでソースを見る</a>

@@ -3,7 +3,7 @@ version: 2
 owner: HSBL-ko-gyo
 
 site:
-  name: ハシビロ工業の制作物一覧
+  name: ハシビロ工業のソフトウェア・サービス一覧
   canonicalOrigin: https://github.hsbl-ko-gyo.com
   parentSite: https://sites.google.com/view/hsbl-industrial-hp/home
   locale: ja-JP

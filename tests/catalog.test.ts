@@ -105,6 +105,25 @@ describe("public catalog boundaries", () => {
     expect(parsed.links.github).toBeUndefined();
   });
 
+  it("keeps the original Bakusui introduction and Android release on one project", async () => {
+    const projects = (await loadProjectFiles(process.cwd())).filter(
+      ({ data }) => data.slug === "bakusui" || data.links.protopedia === "https://protopedia.net/prototype/7810",
+    );
+    expect(projects).toHaveLength(1);
+    expect(projects[0].data).toMatchObject({
+      category: "app",
+      slug: "bakusui",
+      title: "バクスイ",
+      draft: false,
+      cover: { src: "/images/projects/bakusui.png" },
+      links: {
+        protopedia: "https://protopedia.net/prototype/7810",
+        release: "https://github.com/HSBL-ko-gyo/HSBL-S220-bakusui/releases/tag/1.0.1",
+      },
+    });
+    expect(projects[0].data.thumbnail).toBeUndefined();
+  });
+
   it("lists Muse as a website with an independent public destination", async () => {
     const { data } = (await loadProjectFiles(process.cwd())).find(
       (project) => project.data.slug === "muse-soku",

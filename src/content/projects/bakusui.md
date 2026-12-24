@@ -2,8 +2,8 @@
 title: バクスイ
 slug: bakusui
 repo: HSBL-S220-bakusui
-summary: 意味のつながらない単語を音声で順に聞く、認知シャッフル睡眠法の実験用Androidアプリです。
-description: 眠る前に、単語をばらばらに聞く
+summary: 寝る前に、意味のつながらない単語を音声で聞く無料のAndroidアプリ。単語の順番は毎回シャッフルされ、次の単語までの間隔も調整できます。
+description: バクスイ｜寝る前に、単語をばらばらに聞く
 category: app
 tags: [Android, 睡眠, 認知シャッフル, 音声, 実験アプリ]
 status: beta
@@ -12,16 +12,21 @@ featured: false
 createdYear: 2025
 links:
   github: https://github.com/HSBL-ko-gyo/HSBL-S220-bakusui
+  protopedia: https://protopedia.net/prototype/7810
   release: https://github.com/HSBL-ko-gyo/HSBL-S220-bakusui/releases/tag/1.0.1
-seoTitle: 認知シャッフル睡眠法を音声で試す「バクスイ」 | ハシビロ工業 GitHub
+cover:
+  src: /images/projects/bakusui.png
+  alt: バクスイの作品紹介。月に乗ったバクのロゴとAndroidアプリの起動画面
+seoTitle: 認知シャッフル睡眠法を音声で試す「バクスイ」 | ハシビロ工業
 seoDescription: 単語の音声をシャッフル再生し、再生・停止やインターバルを調整できる実験的Androidアプリ。GitHub Releaseから公開版を確認できます。
-searchIntents: [認知シャッフル 睡眠 音声 アプリ, 寝入り 音声 シャッフル]
+searchIntents: [ばくすい, 爆睡, bakusui, 無料アプリ, 視聴アラート, 認知シャッフル 睡眠 音声 アプリ, 寝入り 音声 シャッフル]
 repoCreatedAt: "2025-11-10T11:44:31Z"
 repoUpdatedAt: "2026-09-12T20:40:48Z"
 repoPushedAt: "2025-11-10T12:07:35Z"
 primaryLanguage: Python
 topics: []
 sourceEvidence:
+  - https://protopedia.net/prototype/7810
   - https://github.com/HSBL-ko-gyo/HSBL-S220-bakusui
   - https://github.com/HSBL-ko-gyo/HSBL-S220-bakusui/blob/main/README.md
   - https://github.com/HSBL-ko-gyo/HSBL-S220-bakusui/releases/tag/1.0.1
@@ -31,9 +36,11 @@ sourceEvidence:
 
 認知シャッフル睡眠法を音声で試すためのAndroidアプリです。単語の音声をシャッフルし、間隔を空けながら再生します。再生、停止、インターバル調整は一画面にまとめています。
 
-## 入っているもの
+## 配布版と作品紹介
 
-音声はアプリのassetsへ同梱しています。音声合成はVOICEVOX:四国めたんです。アプリ内からバージョンとライセンスも確認できます。公開版はReleaseに置いてあります。
+「配布を見る」からGitHubのリリースを開くと、AssetsにAndroid用の `app-debug.apk` があります。ProtoPediaの作品紹介には、寝る前にSNSやショート動画を見続けるのを防ぐ「視聴アラート」の話も載せています。
+
+音声はアプリのassetsへ同梱しています。音声合成はVOICEVOX:四国めたんです。アプリ内からバージョンとライセンスも確認できます。
 
 ## まだできないこと
 

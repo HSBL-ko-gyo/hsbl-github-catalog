@@ -42,6 +42,11 @@ export const projectFrontmatterSchema = z
     shop: httpsUrl.optional(),
     protopedia: protopediaUrl.optional(),
   }),
+  // Existing artwork for the catalog only. Web screenshots use the syncable thumbnail field.
+  cover: z.object({
+    src: z.string().regex(/^\/images\/projects\/[a-z0-9-]+\.png$/),
+    alt: z.string().min(1).max(160),
+  }).optional(),
   thumbnail: z
     .string()
     .regex(

@@ -5,20 +5,20 @@ import { SITE } from "../lib/site";
 
 <BaseLayout
   title={`このサイトについて | ${SITE.name}`}
-  description="ハシビロ工業の制作物一覧の使い方と掲載方針。Webサイトやアプリの公開先、電子工作の資料やソースコードへのリンクを案内します。"
+  description="ハシビロ工業のソフトウェア・サービス一覧の使い方と掲載方針。アプリの配布先やWebサイト、ソースコードへのリンクを案内します。"
   pathname="/about/"
 >
   <header class="page-header">
     <div class="shell">
       <p class="kicker">ABOUT</p>
-      <h1>制作物一覧の使い方</h1>
+      <h1>一覧の使い方</h1>
     </div>
   </header>
   <div class="shell project-layout">
     <article class="prose">
       <h2>何を作ったか、どこで使えるか</h2>
       <p>
-        Webサイトやアプリから、電子工作、基板設計の道具まで、ハシビロ工業で作ったものを集めました。気になる作品の名前を押すと、使い方や制作メモを読めます。
+        スマホやPCに入れるアプリ、ブラウザで使えるツールやWebサービスを集めました。名前を押すと、使い方や制作メモを読めます。電子工作とハードウェアは一覧の下にまとめています。検索は両方が対象です。
       </p>
 
       <h2>載せているもの</h2>
@@ -49,7 +49,7 @@ import { SITE } from "../lib/site";
         <div><dt>ハシビロ工業 本館</dt><dd>活動全体</dd></div>
       </dl>
       <div class="link-stack">
-        <a class="button button-primary" href="/">制作物一覧へ</a>
+        <a class="button button-primary" href="/">一覧へ戻る</a>
         <a class="button" href={SITE.githubProfile}>GitHubでソースを見る</a>
         <a class="button" href={SITE.parentSite}>ハシビロ工業 本館</a>
       </div>
