@@ -90,12 +90,12 @@ async function main(): Promise<void> {
   const projects = (await loadProjectFiles(ROOT)).filter(
     ({ data }) =>
       !data.draft &&
-      data.category === "web-app" &&
+      (data.category === "web-app" || data.category === "website") &&
       Boolean(data.links.app && data.thumbnail) &&
       (!selectedSlug || data.slug === selectedSlug),
   );
   if (selectedSlug && projects.length === 0) {
-    throw new Error(`No published web-app found for slug ${selectedSlug}`);
+    throw new Error(`No published web app or website found for slug ${selectedSlug}`);
   }
 
   const pending = [];
@@ -123,7 +123,7 @@ async function main(): Promise<void> {
     return;
   }
   if (pending.length === 0) {
-    process.stdout.write("All web-app thumbnails already exist.\n");
+    process.stdout.write("All web thumbnails already exist.\n");
     return;
   }
 

@@ -3,7 +3,7 @@ version: 2
 owner: HSBL-ko-gyo
 
 site:
-  name: ハシビロ工業 GitHub
+  name: ハシビロ工業の制作物一覧
   canonicalOrigin: https://github.hsbl-ko-gyo.com
   parentSite: https://sites.google.com/view/hsbl-industrial-hp/home
   locale: ja-JP
@@ -22,6 +22,10 @@ publication:
       source: https://github.com/uPesy/easyeda2kicad.py
       reason: 販売元メタデータ対応を加えた公開派生版として、forkであることを明示して掲載
   allowedExternalProjects:
+    - slug: muse-soku
+      url: https://muse-yajiuma.hsbl.chatgpt.site/
+      evidence: https://muse-yajiuma.hsbl.chatgpt.site/#about
+      reason: 公式サイトの「このブログについて」でハシビロ工業の運営と2.5ちゃんねるの非公式まとめであることを確認
     - slug: seikou-udoku
       url: https://seikou-udoku.pages.dev/
       evidence: https://seikou-udoku.pages.dev/about/

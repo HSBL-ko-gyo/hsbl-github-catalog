@@ -46,6 +46,10 @@ async function main(): Promise<void> {
   const collectedTimeMarkup = `<time datetime="${GITHUB_COLLECTED_AT}">${GITHUB_COLLECTED_AT_DISPLAY}</time>`;
   let previousProjectPosition = -1;
 
+  if (!index.includes("<title>ハシビロ工業の制作物一覧</title>")) {
+    throw new Error("Unexpected catalog title");
+  }
+
   if (!index.includes(`GitHub情報取得: ${collectedTimeMarkup}`)) {
     throw new Error("Homepage does not show the GitHub collection timestamp");
   }
@@ -92,6 +96,12 @@ async function main(): Promise<void> {
       throw new Error(
         `Sitemap is missing public project: ${project.data.slug}`,
       );
+    if (project.data.category === "website") {
+      const link = `href="${project.data.links.app}"`;
+      if (!html.includes('"@type":"WebSite"') || !html.includes(link) || !index.includes(link)) {
+        throw new Error(`Website link or schema missing: ${project.data.slug}`);
+      }
+    }
     if (isGithubProjectData(project.data)) {
       if (project.data.publishedAt) {
         const publicationMarkup = `<dt>作品公開</dt><dd><time datetime="${project.data.publishedAt}">${formatTokyoDate(project.data.publishedAt)}</time></dd>`;

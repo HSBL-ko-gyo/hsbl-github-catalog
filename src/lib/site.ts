@@ -1,8 +1,8 @@
 export const SITE = {
-  name: "ハシビロ工業 GitHub",
+  name: "ハシビロ工業の制作物一覧",
   origin: "https://github.hsbl-ko-gyo.com",
   description:
-    "ハシビロ工業で作った電子工作、基板設計ツール、ブラウザツール、Web作品をまとめたGitHub作品一覧です。",
+    "ハシビロ工業が作ったWebサイト、アプリ、ブラウザツール、電子工作の一覧です。名前や用途から探して、作品の公開先やソースコードにアクセスできます。",
   githubProfile: "https://github.com/HSBL-ko-gyo",
   parentSite: "https://sites.google.com/view/hsbl-industrial-hp/home",
 } as const;
@@ -19,6 +19,10 @@ export const CATEGORIES = {
   "electronics-tool": {
     label: "電子回路・CAD支援",
     description: "KiCadや部品データまわり。基板設計で自分が欲しかったもの。",
+  },
+  website: {
+    label: "Webサイト",
+    description: "記事や読み物を集めたサイト。気になる話題からどうぞ。",
   },
   "web-app": {
     label: "Webアプリ",

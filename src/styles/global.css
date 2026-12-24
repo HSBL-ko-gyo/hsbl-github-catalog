@@ -120,7 +120,7 @@ nav a {
   color: var(--ink);
 }
 .hero {
-  padding: clamp(3.5rem, 8vw, 7rem) 0 3rem;
+  padding: clamp(1.8rem, 4vw, 3.5rem) 0;
   border-bottom: 1px solid var(--line);
   background:
     radial-gradient(
@@ -134,7 +134,7 @@ nav a {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
   gap: 3rem;
-  align-items: end;
+  align-items: center;
 }
 .kicker {
   margin: 0 0 0.9rem;
@@ -155,8 +155,10 @@ h3 {
 }
 h1 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 3.9rem);
-  max-width: 12ch;
+  font-size: clamp(2rem, 4.7vw, 3.55rem);
+  max-width: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .hero-copy {
   margin: 1.25rem 0 0;
@@ -171,18 +173,22 @@ h1 {
   transform: rotate(1deg);
 }
 .hero-note strong {
-  display: block;
   font-size: 2.4rem;
   line-height: 1;
   color: var(--teal);
 }
-.hero-note .collection-time {
-  margin-bottom: 0;
+.hero-note a {
+  display: block;
+  margin-top: .6rem;
+  font-weight: 700;
+}
+.collection-time {
+  text-align: right;
   color: var(--muted);
   font-size: 0.78rem;
 }
 .section {
-  padding: 3.5rem 0 5rem;
+  padding: 2rem 0 2.5rem;
 }
 .section-heading {
   display: flex;
@@ -229,8 +235,25 @@ h1 {
   padding: 0.55rem 0.7rem;
   font: inherit;
 }
+.filter-summary {
+  margin-top: .7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+#clear-filters {
+  color: var(--teal);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .result-count {
-  margin: 0.8rem 0 0;
+  margin: 0;
   color: var(--muted);
   font-weight: 700;
 }
@@ -240,6 +263,8 @@ h1 {
   gap: 1.5rem;
 }
 .project-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   min-height: 320px;
@@ -275,8 +300,7 @@ h1 {
 }
 .category-label,
 .status-label,
-.fork-label,
-.source-label {
+.fork-label {
   display: inline-flex;
   border: 1px solid var(--ink);
   padding: 0.15rem 0.5rem;
@@ -291,9 +315,6 @@ h1 {
 }
 .fork-label {
   background: #e9ddf4;
-}
-.source-label {
-  background: #dbeaf7;
 }
 .status-public {
   background: #d9eedc;
@@ -379,8 +400,15 @@ h1 {
   border-bottom: 1px solid var(--line);
 }
 .page-header h1 {
-  max-width: 24ch;
+  max-width: 34ch;
+  word-break: normal;
   font-size: clamp(1.8rem, 4vw, 3rem);
+}
+.project-name {
+  text-transform: none;
+}
+.project-open {
+  margin-top: 1.25rem;
 }
 .project-thumbnail {
   max-width: 880px;
@@ -403,6 +431,7 @@ h1 {
 }
 .prose {
   min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 1.04rem;
 }
 .prose h2 {
@@ -498,6 +527,31 @@ h1 {
 
 @media (max-width: 800px) {
   .header-inner,
+  .section-heading,
+  .hero-grid,
+  .footer-inner {
+    gap: .8rem;
+  }
+  .section-heading {
+    flex-direction: column;
+    align-items: start;
+  }
+  .hero-note {
+    padding: .7rem 1rem;
+    transform: none;
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+  .hero-note strong {
+    font-size: 1.65rem;
+  }
+  .hero-note a {
+    font-size: .86rem;
+    margin: 0 0 0 auto;
+  }
+  .header-inner,
   .footer-inner {
     align-items: flex-start;
     flex-direction: column;
@@ -514,7 +568,15 @@ h1 {
     position: static;
   }
   .filters {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: .55rem;
+  }
+  .field:first-child {
+    grid-column: 1 / -1;
+  }
+  .field select {
+    padding-inline: .12rem;
+    font-size: .875rem;
   }
   .category-grid {
     grid-template-columns: 1fr 1fr;
@@ -538,9 +600,30 @@ h1 {
   h1 {
     font-size: 2rem;
   }
-  .project-grid,
-  .category-grid {
-    grid-template-columns: 1fr;
+  .hero {
+    padding-block: 1.25rem;
+  }
+  .section {
+    padding-block: 1.35rem;
+  }
+  .section-heading {
+    gap: .35rem;
+    margin-bottom: .85rem;
+  }
+  .section-heading .kicker,
+  .hero .kicker {
+    display: none;
+  }
+  .filter-panel {
+    padding: .7rem;
+    margin-bottom: 1.25rem;
+  }
+  .hero-copy {
+    margin-top: .7rem;
+    font-size: 1rem;
+  }
+  .hero-grid, .project-layout, .project-grid, .category-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .project-card {
     min-height: 0;

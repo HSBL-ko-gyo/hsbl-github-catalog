@@ -18,9 +18,8 @@ const categoryCounts = Object.fromEntries(
     projects.filter(({ data }) => data.category === category).length,
   ]),
 );
-const title = `作ったもの | ${SITE.name}`;
-const description =
-  "ハシビロ工業で作った電子工作、基板設計ツール、ブラウザツール、Web作品をまとめています。";
+const title = SITE.name;
+const description = SITE.description;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -45,20 +44,15 @@ const jsonLd = {
   <section class="hero">
     <div class="shell hero-grid">
       <div>
-        <p class="kicker">HSBL-KO-GYO / GITHUB</p>
-        <h1>作ったもの、置いてます。</h1>
+        <p class="kicker">HSBL-KO-GYO / PROJECTS</p>
+        <h1>ハシビロ工業の<wbr />制作物一覧</h1>
         <p class="hero-copy">
-          電子工作、基板設計まわりのツール、ブラウザで使う小物など。GitHubや公開Webサービスにいろいろ埋まってきたので、何に使うものか分かる形で並べ直しました。
+          AI同士の会話を読むサイトから、メモアプリ、電子工作まで。作ったものを新しい順に並べました。
         </p>
       </div>
       <aside class="hero-note" aria-label="公開作品数">
-        <strong>{projects.length}</strong>
-        <span>個、公開中</span>
-        <p>古いやつも試作もあります。使えそうなものだけどうぞ。</p>
-        <p class="collection-time">
-          GitHub情報取得: <time datetime={GITHUB_COLLECTED_AT}
-            >{GITHUB_COLLECTED_AT_DISPLAY}</time>
-        </p>
+        <strong>{projects.length}</strong> 作品
+        <a href="/categories/">{Object.values(categoryCounts).filter(Boolean).length} カテゴリから探す →</a>
       </aside>
     </div>
   </section>
@@ -70,7 +64,7 @@ const jsonLd = {
           <p class="kicker">SEARCH</p>
           <h2 id="catalog-heading">作ったものを探す</h2>
         </div>
-        <p>名前が分からなくても、やりたいことから探せます。</p>
+        <p>名前や用途で検索できます。</p>
       </div>
 
       <div class="filter-panel" aria-label="作品の絞り込み">
@@ -80,14 +74,14 @@ const jsonLd = {
             <input
               id="project-search"
               type="search"
-              placeholder="例：Markdownの表をPNGにしたい"
+              placeholder="例：ミュー速、手書きメモ"
               autocomplete="off"
             />
           </div>
           <div class="field">
             <label for="category-filter">種類</label>
             <select id="category-filter">
-              <option value="">すべてのカテゴリ</option>
+              <option value="">全カテゴリ</option>
               {
                 Object.entries(CATEGORIES)
                   .filter(([slug]) => categoryCounts[slug] > 0)
@@ -100,7 +94,7 @@ const jsonLd = {
           <div class="field">
             <label for="status-filter">状態</label>
             <select id="status-filter">
-              <option value="">すべての状態</option>
+              <option value="">全状態</option>
               <option value="public">公開中</option>
               <option value="beta">ベータ</option>
               <option value="development">開発中</option>
@@ -108,9 +102,12 @@ const jsonLd = {
             </select>
           </div>
         </div>
-        <p class="result-count" aria-live="polite">
-          <span id="visible-count">{projects.length}</span>件を表示
-        </p>
+        <div class="filter-summary">
+          <p class="result-count" aria-live="polite">
+            <span id="visible-count">{projects.length}</span>件を表示
+          </p>
+          <button id="clear-filters" type="button" hidden>絞り込みを解除</button>
+        </div>
       </div>
 
       <div class="project-grid" id="project-grid">
@@ -148,7 +145,11 @@ const jsonLd = {
     </div>
   </section>
 
+  <p class="shell collection-time">
+    GitHub情報取得: <time datetime={GITHUB_COLLECTED_AT}>{GITHUB_COLLECTED_AT_DISPLAY}</time>
+  </p>
   <script>
+    const clear = document.querySelector<HTMLButtonElement>("#clear-filters");
     const searchInput =
       document.querySelector<HTMLInputElement>("#project-search");
     const categorySelect =
@@ -165,21 +166,32 @@ const jsonLd = {
       value.normalize("NFKC").toLocaleLowerCase("ja").trim();
     const update = () => {
       const query = normalize(searchInput?.value ?? "");
+      const terms = query.split(/\s+/);
       const category = categorySelect?.value ?? "";
       const status = statusSelect?.value ?? "";
       let count = 0;
       for (const card of cards) {
+        const search = normalize(card.dataset.search ?? "");
         const matches =
-          (!query || normalize(card.dataset.search ?? "").includes(query)) &&
+          terms.every((term) => search.includes(term)) &&
           (!category || card.dataset.category === category) &&
           (!status || card.dataset.status === status);
         card.hidden = !matches;
         if (matches) count += 1;
       }
+      if (clear) clear.hidden = !(query || category || status);
       if (visibleCount) visibleCount.textContent = String(count);
       if (noResults) noResults.hidden = count !== 0;
     };
 
+    clear?.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      if (categorySelect) categorySelect.value = "";
+      if (statusSelect) statusSelect.value = "";
+      update();
+      searchInput?.focus();
+    });
+    window.addEventListener("pageshow", update);
     searchInput?.addEventListener("input", update);
     categorySelect?.addEventListener("change", update);
     statusSelect?.addEventListener("change", update);

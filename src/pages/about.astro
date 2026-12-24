@@ -5,35 +5,35 @@ import { SITE } from "../lib/site";
 
 <BaseLayout
   title={`このサイトについて | ${SITE.name}`}
-  description="GitHubやWebで公開しているハシビロ工業の作品を、日本語で探しやすく並べたサイトについて説明します。"
+  description="ハシビロ工業の制作物一覧の使い方と掲載方針。Webサイトやアプリの公開先、電子工作の資料やソースコードへのリンクを案内します。"
   pathname="/about/"
 >
   <header class="page-header">
     <div class="shell">
       <p class="kicker">ABOUT</p>
-      <h1>公開先が散らばると、何があるのか分かりづらいので。</h1>
+      <h1>制作物一覧の使い方</h1>
     </div>
   </header>
   <div class="shell project-layout">
     <article class="prose">
-      <h2>このサイトについて</h2>
+      <h2>何を作ったか、どこで使えるか</h2>
       <p>
-        GitHubに昔の工作から最近のツールまで混ざり、Webだけで公開しているものも増えてきました。名前だけでは何をするものか分かりづらいので、日本語で並べ直したのがこのサイトです。
+        Webサイトやアプリから、電子工作、基板設計の道具まで、ハシビロ工業で作ったものを集めました。気になる作品の名前を押すと、使い方や制作メモを読めます。
       </p>
 
       <h2>載せているもの</h2>
       <p>
-        自分で作った公開物のうち、今見ても用途が分かるものを載せています。GitHub外の作品は、公開元と一次情報を明示確認できるものだけです。fork、空の置き場、仕事のものは載せません。例外は、独自変更を説明できる明示許可済みの派生版だけです。
+        Webで直接読めるサイトや使えるアプリは、ソースコードの公開を問わず掲載しています。試作やベータ版は状態を明記し、ほかの方の作品を改造したものには派生元と変更点を添えています。
       </p>
 
       <h2>詳しい話は公開元にあります</h2>
       <p>
-        ここでは、まず何をするものか分かるようにしています。コード、回路図、README、Releaseは各リポジトリへ。Webだけで公開している作品は、サービス本体と公開記事へ案内します。
+        「サイトを開く」「ブラウザで使う」から直接作品に移動できます。配布ファイルや販売ページ、GitHubで公開しているソースコードは、それぞれリンクを分けました。
       </p>
 
       <h2>更新について</h2>
       <p>
-        GitHubを定期的に見て、新しく公開したものや更新日を反映します。外部公開作品は明示した公開先と一次情報だけを使います。機能は公開情報から確認できた範囲だけ。盛りません。
+        Webサイトは公開先と運営元を確認して追加しています。GitHub上の作品は、公開リポジトリから更新日などを定期的に取得しています。
       </p>
 
       <h2>文章について</h2>
@@ -49,7 +49,8 @@ import { SITE } from "../lib/site";
         <div><dt>ハシビロ工業 本館</dt><dd>活動全体</dd></div>
       </dl>
       <div class="link-stack">
-        <a class="button button-primary" href={SITE.githubProfile}>GitHub</a>
+        <a class="button button-primary" href="/">制作物一覧へ</a>
+        <a class="button" href={SITE.githubProfile}>GitHubでソースを見る</a>
         <a class="button" href={SITE.parentSite}>ハシビロ工業 本館</a>
       </div>
     </aside>

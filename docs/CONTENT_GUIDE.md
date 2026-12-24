@@ -33,7 +33,7 @@ isFork: false
 createdYear: 2026
 links:
   github: https://github.com/HSBL-ko-gyo/example
-seoTitle: 固有のタイトル | ハシビロ工業 GitHub
+seoTitle: 固有のタイトル | ハシビロ工業
 seoDescription: 固有の検索説明
 searchIntents: [具体的な用途検索]
 repoCreatedAt: "2026-01-01T00:00:00Z"
@@ -49,6 +49,8 @@ sourceEvidence:
 明示許可されたforkでは `isFork: true` と `forkSourceUrl` を必須にし、本文でも派生元と独自変更の範囲を説明します。
 
 GitHub外の作品は `sourceType: external`、`publishedAt`、`links.app`、`links.article` を必須にし、`repo`、`links.github`、GitHub日時フィールドを持たせません。`links.app` と `links.article` はポリシーの許可値に完全一致させます。
+
+記事を読めるサイトには `category: website` を指定します。`links.app` は公開サイトのURL、`links.article` は運営元などを確認できる公開記事やサイト内の紹介欄です。Webアプリと同じく、実画面の880×495 PNGを `thumbnail` に指定します。ソースコードの公開は不要です。
 
 ## 本文の書き方
 

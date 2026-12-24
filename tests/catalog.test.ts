@@ -105,6 +105,29 @@ describe("public catalog boundaries", () => {
     expect(parsed.links.github).toBeUndefined();
   });
 
+  it("lists Muse as a website with an independent public destination", async () => {
+    const { data } = (await loadProjectFiles(process.cwd())).find(
+      (project) => project.data.slug === "muse-soku",
+    )!;
+    expect(data).toMatchObject({
+      sourceType: "external",
+      category: "website",
+      draft: false,
+      links: { app: "https://muse-yajiuma.hsbl.chatgpt.site/" },
+      thumbnail: "/images/projects/muse-soku.png",
+    });
+    expect(data.repo).toBeUndefined();
+    expect(data.links.github).toBeUndefined();
+    for (const patch of [
+      { links: {} },
+      { thumbnail: undefined },
+      { repo: "fake-repo" },
+      { links: { ...data.links, github: "https://github.com/HSBL-ko-gyo/fake-repo" } },
+    ]) {
+      expect(projectFrontmatterSchema.safeParse({ ...data, ...patch }).success).toBe(false);
+    }
+  });
+
   it("uses the collection timestamp recorded in the public GitHub dataset", () => {
     expect(isIso8601DateTime(publicRepositories.collectedAt)).toBe(true);
     expect(GITHUB_COLLECTED_AT).toBe(publicRepositories.collectedAt);
@@ -186,6 +209,7 @@ describe("public catalog boundaries", () => {
       if (data.category === "web-app" && data.links.app) {
         expect(data.thumbnail).toBe(`/images/projects/${data.slug}.png`);
       }
+      expect(data.seoTitle).not.toContain("ハシビロ工業 GitHub");
       expect(data.seoTitle.length).toBeGreaterThan(0);
       expect(data.seoDescription.length).toBeGreaterThan(0);
     }
